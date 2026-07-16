@@ -116,7 +116,7 @@ Create `Scripts/templates/LocalSigningConfiguration.generated.swift.example`:
 // The real file is generated locally and must not be committed.
 let kMacWakeLocalMachServiceName = "com.yjjc1.macwake.helper"
 let kMacWakeLocalSigningRequirement =
-    "anchor trusted and certificate leaf = H\"LOCAL_CERTIFICATE_SHA1\" and " +
+    "certificate leaf = H\"LOCAL_CERTIFICATE_SHA1\" and " +
     "(identifier \"com.yjjc1.macwake\" or " +
     "identifier \"com.yjjc1.macwake.cli\" or " +
     "identifier \"com.yjjc1.macwake.helper.executable\")"
@@ -180,7 +180,7 @@ In `Scripts/build_local.sh`, obtain the identity and write the ignored file atom
 cat > Shared/LocalSigningConfiguration.generated.swift <<EOF
 let kMacWakeLocalMachServiceName = "com.yjjc1.macwake.helper"
 let kMacWakeLocalSigningRequirement =
-    "anchor trusted and certificate leaf = H\"${CERT_SHA1}\" and " +
+    "certificate leaf = H\"${CERT_SHA1}\" and " +
     "(identifier \"com.yjjc1.macwake\" or identifier \"com.yjjc1.macwake.cli\" or " +
     "identifier \"com.yjjc1.macwake.helper.executable\")"
 EOF

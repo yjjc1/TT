@@ -26,7 +26,7 @@ cat > Shared/LocalSigningConfiguration.generated.swift <<EOF
 let kMacWakeLocalMachServiceName = "$SERVICE_ID"
 let kMacWakeLocalHelperPlistName = "$SERVICE_ID.plist"
 let kMacWakeLocalSigningRequirement =
-    "anchor trusted and certificate leaf = H\"$CERT_SHA1\" and " +
+    "certificate leaf = H\"$CERT_SHA1\" and " +
     "(identifier \"$APP_ID\" or identifier \"$CLI_ID\" or " +
     "identifier \"$HELPER_ID\")"
 EOF

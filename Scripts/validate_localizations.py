@@ -40,11 +40,17 @@ REQUIRED_SOURCE_SNIPPETS = {
         "<string>zh-Hans</string>",
     },
     ROOT / "Sources/MacWakeMenuView.swift": {
+        'Button("Try Again") { chargeLimit.repair() }',
         'title: String(localized: "High Battery Temperature")',
         'title: String(localized: "Plugged In All Day")',
         'String(localized: "DURATION_HM_FMT")',
         'String(localized: "DURATION_M_FMT")',
         'String(localized: "Sampling…")',
+    },
+    ROOT / "Sources/ChargeLimitManager.swift": {
+        "func repair()",
+        "if helperErrorMessage != nil",
+        "try await service.unregister()",
     },
     ROOT / "Sources/DynamicIslandWindow.swift": {
         'String(localized: "SCREEN_TIME_HM_FMT")',

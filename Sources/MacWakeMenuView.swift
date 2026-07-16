@@ -929,7 +929,7 @@ struct MacWakeMenuView: View {
                     Text(chargeLimit.helperErrorMessage ?? String(localized: "Could not register the privileged helper."))
                         .font(.system(size: 10))
                         .foregroundColor(.secondary)
-                    Button("Try Again") { chargeLimit.install() }
+                    Button("Try Again") { chargeLimit.repair() }
                         .buttonStyle(.borderedProminent)
                         .controlSize(.small)
                 }

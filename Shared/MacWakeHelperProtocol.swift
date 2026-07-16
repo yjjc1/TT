@@ -60,4 +60,4 @@ public let kMacWakeCodeSigningRequirement =
 
 /// Bumped whenever the helper's XPC surface or SMC logic changes, so the app can
 /// re-register a newer daemon.
-public let kMacWakeHelperVersion = "4"
+public let kMacWakeHelperVersion = "5"

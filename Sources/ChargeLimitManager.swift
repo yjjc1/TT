@@ -302,6 +302,13 @@ final class ChargeLimitManager: ObservableObject {
     private var didReconcile = false
 
     func refreshStatus() {
+        // ServiceManagement can report `.enabled` even when launchd cannot resolve or
+        // authenticate the helper. Keep the actionable failure visible until repair()
+        // explicitly clears it; a timer refresh must not present a false ready state.
+        if helperErrorMessage != nil {
+            helperStatus = .failed
+            return
+        }
         switch service.status {
         case .enabled:
             helperStatus = .ready
@@ -364,6 +371,32 @@ final class ChargeLimitManager: ObservableObject {
         refreshStatus()
         if helperStatus == .requiresApproval {
             SMAppService.openSystemSettingsLoginItems()
+        }
+    }
+
+    /// Removes a stale ServiceManagement record and registers the helper from the
+    /// app bundle currently installed in /Applications. This is needed after a local
+    /// rebuild replaces the bundle while launchd still remembers the old file identity.
+    func repair() {
+        helperErrorMessage = nil
+        helperStatus = .notInstalled
+        Task {
+            do {
+                try await service.unregister()
+            } catch {
+                logger.notice("No existing helper registration to remove: \(error.localizedDescription, privacy: .public)")
+            }
+            do {
+                try service.register()
+                refreshStatus()
+                if helperStatus == .requiresApproval {
+                    SMAppService.openSystemSettingsLoginItems()
+                }
+            } catch {
+                logger.error("Helper repair failed: \(error.localizedDescription, privacy: .public)")
+                helperErrorMessage = String(localized: "Could not register the privileged helper.")
+                helperStatus = .failed
+            }
         }
     }
 
