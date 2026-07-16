@@ -48,6 +48,9 @@ REQUIRED_SOURCE_SNIPPETS = {
         'String(localized: "Sampling…")',
     },
     ROOT / "Sources/ChargeLimitManager.swift": {
+        "didAttemptAutomaticRepair",
+        "fanControlEnabled = false",
+        "if !ok, fanControlEnabled",
         "func repair()",
         "if helperErrorMessage != nil",
         "try await service.unregister()",

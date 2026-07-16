@@ -253,6 +253,7 @@ final class ChargeLimitManager: ObservableObject {
     private let minToggleInterval: TimeInterval = 90
 
     private var connection: NSXPCConnection?
+    private var didAttemptAutomaticRepair = false
     private var lastAdapterEnabled: Bool?
     private var lastToggleAt: Date?
 
@@ -435,6 +436,11 @@ final class ChargeLimitManager: ObservableObject {
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 self.logger.error("Helper XPC connection failed: \(err.localizedDescription, privacy: .public)")
+                if !self.didAttemptAutomaticRepair {
+                    self.didAttemptAutomaticRepair = true
+                    self.repair()
+                    return
+                }
                 self.helperErrorMessage = String(localized: "Could not register the privileged helper.")
                 self.helperStatus = .failed
             }
@@ -761,7 +767,8 @@ final class ChargeLimitManager: ObservableObject {
         guard helperStatus == .ready, fanCount > 0, let proxy = remoteProxy() else { return }
         let manual = fanControlEnabled
         let rpm = min(max(fanTargetRPM, fanMinRPM), fanMaxRPM == 0 ? fanTargetRPM : fanMaxRPM)
-        _ = await xpcBool { reply in proxy.setFanManual(manual, rpm: rpm, reply: reply) }
+        let ok = await xpcBool { reply in proxy.setFanManual(manual, rpm: rpm, reply: reply) }
+        if !ok, fanControlEnabled { fanControlEnabled = false }
     }
 
     func restoreFanAuto() {
