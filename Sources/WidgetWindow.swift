@@ -89,7 +89,7 @@ struct WidgetView: View {
                                 .fontWeight(.bold)
                                 .foregroundColor(.secondary)
                             
-                            Text(tracker.menuBarText.isEmpty ? "Active" : tracker.menuBarText)
+                            Text(tracker.menuBarText.isEmpty ? String(localized: "Active") : tracker.menuBarText)
                                 .font(.system(.title3))
                                 .fontWeight(.bold)
                                 .foregroundColor(Theme.darkGreen)

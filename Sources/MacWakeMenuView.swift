@@ -43,14 +43,14 @@ struct MacWakeMenuView: View {
                 
                 if tracker.highTempAlert {
                     smartProtectionWarningCard(
-                        title: "High Battery Temperature",
+                        title: String(localized: "High Battery Temperature"),
                         message: String(format: String(localized: "TEMP_HIGH_BODY_FMT"), tracker.batteryTemperature),
                         icon: "thermometer.high",
                         color: .red
                     )
                 } else if tracker.continuousACAlert {
                     smartProtectionWarningCard(
-                        title: "Plugged In All Day",
+                        title: String(localized: "Plugged In All Day"),
                         message: String(localized: "Your Mac has been on AC power for 24 hours. Discharge the battery occasionally to protect battery health."),
                         icon: "powerplug",
                         color: .orange
@@ -283,7 +283,9 @@ struct MacWakeMenuView: View {
                     if processMonitor.isLoading {
                         ProgressView().controlSize(.small)
                     }
-                    Text(processMonitor.isLoading ? "Sampling…" : "Open this tab to sample running apps.")
+                    Text(processMonitor.isLoading
+                        ? String(localized: "Sampling…")
+                        : String(localized: "Open this tab to sample running apps."))
                         .font(.caption2)
                         .foregroundColor(.secondary)
                 }
@@ -1557,9 +1559,13 @@ struct MacWakeMenuView: View {
         let hours = Int(duration) / 3600
         let minutes = (Int(duration) % 3600) / 60
         if hours > 0 {
-            return "\(hours)h \(minutes)m"
+            return String(
+                format: String(localized: "DURATION_HM_FMT"),
+                hours,
+                minutes
+            )
         } else {
-            return "\(minutes)m"
+            return String(format: String(localized: "DURATION_M_FMT"), minutes)
         }
     }
     

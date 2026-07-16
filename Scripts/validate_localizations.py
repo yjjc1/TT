@@ -13,6 +13,39 @@ FORMAT = re.compile(
     r"[-+ #0']*(?:\d+|\*)?(?:\.(?:\d+|\*))?"
     r"(?:hh|h|ll|l|q|L|z|t|j)?(?P<type>[@diuoxXfFeEgGaAcCsSp])"
 )
+REQUIRED_KEYS = {
+    "Active",
+    "Battery Status",
+    "DURATION_HM_FMT",
+    "DURATION_M_FMT",
+    "Duration (seconds)",
+    "Get Battery Status",
+    "Limit (%)",
+    "Locks the keyboard and trackpad briefly so you can wipe the screen.",
+    "MacWake Battery",
+    "Overrides the charge limit for a single full charge, then re-applies it automatically.",
+    "Returns the battery level, power source, health, and temperature.",
+    "SCREEN_TIME_HM_FMT",
+    "SCREEN_TIME_M_FMT",
+    "Set Charge Limit",
+    "Turns on charge limiting and sets the maximum battery percentage.",
+}
+REQUIRED_SOURCE_SNIPPETS = {
+    ROOT / "Sources/MacWakeMenuView.swift": {
+        'title: String(localized: "High Battery Temperature")',
+        'title: String(localized: "Plugged In All Day")',
+        'String(localized: "DURATION_HM_FMT")',
+        'String(localized: "DURATION_M_FMT")',
+        'String(localized: "Sampling…")',
+    },
+    ROOT / "Sources/DynamicIslandWindow.swift": {
+        'String(localized: "SCREEN_TIME_HM_FMT")',
+        'String(localized: "SCREEN_TIME_M_FMT")',
+    },
+    ROOT / "Sources/WidgetWindow.swift": {
+        'String(localized: "Active")',
+    },
+}
 
 
 def load_table(path: Path) -> dict[str, str]:
@@ -41,6 +74,10 @@ def main() -> int:
     errors: list[str] = []
     if "zh-Hans" not in tables:
         errors.append("missing Resources/zh-Hans.lproj/Localizable.strings")
+    for language, table in tables.items():
+        missing_required = sorted(REQUIRED_KEYS - table.keys())
+        if missing_required:
+            errors.append(f"{language}: missing required keys: {missing_required}")
     reference = tables["tr"]
     for language, table in tables.items():
         if language == "en":
@@ -59,6 +96,11 @@ def main() -> int:
                     f"{language}: placeholder mismatch for {key!r}: "
                     f"expected {expected}, got {actual}"
                 )
+    for path, snippets in REQUIRED_SOURCE_SNIPPETS.items():
+        source = path.read_text()
+        for snippet in sorted(snippets):
+            if snippet not in source:
+                errors.append(f"{path.relative_to(ROOT)}: missing {snippet}")
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

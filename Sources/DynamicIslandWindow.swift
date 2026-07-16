@@ -282,7 +282,9 @@ struct DynamicIslandPanelView: View {
                     } else if !tracker.isPluggedIn {
                         let secs = Int(tracker.currentScreenOnSeconds)
                         let h = secs / 3600, m = (secs % 3600) / 60
-                        Text(h > 0 ? "\(h)h \(m)m on screen" : "\(m)m on screen")
+                        Text(h > 0
+                            ? String(format: String(localized: "SCREEN_TIME_HM_FMT"), h, m)
+                            : String(format: String(localized: "SCREEN_TIME_M_FMT"), m))
                             .font(.system(size: 11))
                             .foregroundColor(.white.opacity(0.45))
                     }

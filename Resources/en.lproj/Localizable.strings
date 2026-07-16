@@ -68,3 +68,22 @@
 "Limit %d%%" = "Limit %d%%";
 "INTENT_LIMIT_SET_FMT" = "Charge limit set to %d%%.";
 "INTENT_STATUS_FMT" = "Battery %1$d%%, %2$@, health %3$d%%, temperature %4$.1f°C.";
+
+/* Runtime duration formats */
+"DURATION_HM_FMT" = "%1$dh %2$dm";
+"DURATION_M_FMT" = "%dm";
+"SCREEN_TIME_HM_FMT" = "%1$dh %2$dm on screen";
+"SCREEN_TIME_M_FMT" = "%dm on screen";
+
+/* Runtime and App Intents metadata */
+"Active" = "Active";
+"MacWake Battery" = "MacWake Battery";
+"Set Charge Limit" = "Set Charge Limit";
+"Limit (%)" = "Limit (%)";
+"Turns on charge limiting and sets the maximum battery percentage." = "Turns on charge limiting and sets the maximum battery percentage.";
+"Overrides the charge limit for a single full charge, then re-applies it automatically." = "Overrides the charge limit for a single full charge, then re-applies it automatically.";
+"Duration (seconds)" = "Duration (seconds)";
+"Locks the keyboard and trackpad briefly so you can wipe the screen." = "Locks the keyboard and trackpad briefly so you can wipe the screen.";
+"Get Battery Status" = "Get Battery Status";
+"Returns the battery level, power source, health, and temperature." = "Returns the battery level, power source, health, and temperature.";
+"Battery Status" = "Battery Status";

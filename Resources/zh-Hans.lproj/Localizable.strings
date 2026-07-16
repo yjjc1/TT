@@ -359,3 +359,22 @@
 "DYNAMIC_ISLAND_HELP" = "显示刘海样式浮层，提供充电状态、提醒和快捷控制。";
 "HAPTICS_HELP" = "灵动岛打开或关闭时，在触控板上提供轻微触感反馈。";
 "MENUBAR_POWER_HELP" = "接通电源时显示充电功率，使用电池时显示亮屏时间。";
+
+/* Runtime duration formats */
+"DURATION_HM_FMT" = "%1$d 小时 %2$d 分钟";
+"DURATION_M_FMT" = "%d 分钟";
+"SCREEN_TIME_HM_FMT" = "亮屏 %1$d 小时 %2$d 分钟";
+"SCREEN_TIME_M_FMT" = "亮屏 %d 分钟";
+
+/* Runtime and App Intents metadata */
+"Active" = "活跃";
+"MacWake Battery" = "MacWake 电池";
+"Set Charge Limit" = "设置充电上限";
+"Limit (%)" = "上限（%）";
+"Turns on charge limiting and sets the maximum battery percentage." = "开启充电限制并设置最高电量百分比。";
+"Overrides the charge limit for a single full charge, then re-applies it automatically." = "本次忽略充电上限并充满，之后自动恢复上限。";
+"Duration (seconds)" = "持续时间（秒）";
+"Locks the keyboard and trackpad briefly so you can wipe the screen." = "短暂锁定键盘和触控板，方便清洁屏幕。";
+"Get Battery Status" = "获取电池状态";
+"Returns the battery level, power source, health, and temperature." = "返回电量、电源、健康度和温度。";
+"Battery Status" = "电池状态";

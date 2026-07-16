@@ -359,3 +359,22 @@
 "DYNAMIC_ISLAND_HELP" = "Şarj durumu, uyarılar ve hızlı kontroller içeren çentik tarzı bir katman gösterir.";
 "HAPTICS_HELP" = "Dynamic Island açılıp kapandığında hafif bir trackpad tıklaması hissettirir.";
 "MENUBAR_POWER_HELP" = "Şarj olurken watt değerini, pil ile çalışırken ekranda geçirilen süreyi gösterir.";
+
+/* Runtime duration formats */
+"DURATION_HM_FMT" = "%1$dsa %2$ddk";
+"DURATION_M_FMT" = "%ddk";
+"SCREEN_TIME_HM_FMT" = "Ekran açık: %1$dsa %2$ddk";
+"SCREEN_TIME_M_FMT" = "Ekran açık: %ddk";
+
+/* Runtime and App Intents metadata */
+"Active" = "Etkin";
+"MacWake Battery" = "MacWake Pil";
+"Set Charge Limit" = "Şarj Limitini Ayarla";
+"Limit (%)" = "Limit (%)";
+"Turns on charge limiting and sets the maximum battery percentage." = "Şarj sınırlamayı açar ve en yüksek pil yüzdesini ayarlar.";
+"Overrides the charge limit for a single full charge, then re-applies it automatically." = "Tek bir tam şarj için limiti geçersiz kılar, ardından otomatik olarak yeniden uygular.";
+"Duration (seconds)" = "Süre (saniye)";
+"Locks the keyboard and trackpad briefly so you can wipe the screen." = "Ekranı silebilmeniz için klavye ve trackpad'i kısa süreliğine kilitler.";
+"Get Battery Status" = "Pil Durumunu Al";
+"Returns the battery level, power source, health, and temperature." = "Pil seviyesini, güç kaynağını, sağlığı ve sıcaklığı döndürür.";
+"Battery Status" = "Pil Durumu";
