@@ -15,7 +15,7 @@
 - Create `Scripts/validate_local_build.py`: static and packaged-app validation for identifiers, helper plist, signatures, and certificate pinning.
 - Create `Scripts/create_local_signing_identity.sh`: idempotently create or locate the local Keychain signing identity without exporting its private key.
 - Create `Scripts/build_local.sh`: generate local-only configuration, build, package, sign, verify, and install the app.
-- Create `Shared/LocalSigningConfiguration.generated.swift.example`: documents the generated constants without containing a real fingerprint.
+- Create `Scripts/templates/LocalSigningConfiguration.generated.swift.example`: documents the generated constants without containing a real fingerprint.
 - Modify `.gitignore`: exclude the real generated configuration and local signing metadata.
 - Modify `Shared/MacWakeHelperProtocol.swift`: select original production identifiers normally and generated pinned identifiers in `MACWAKE_LOCAL_BUILD` builds.
 - Modify `Sources/ChargeLimitManager.swift`: represent registration and XPC errors as observable state.
@@ -93,7 +93,7 @@ git commit -m "test: define local advanced-controls build contract"
 
 **Files:**
 - Modify: `.gitignore`
-- Create: `Shared/LocalSigningConfiguration.generated.swift.example`
+- Create: `Scripts/templates/LocalSigningConfiguration.generated.swift.example`
 - Modify: `Shared/MacWakeHelperProtocol.swift`
 - Modify: `Helper/main.swift`
 - Modify: `CLI/main.swift`
@@ -110,7 +110,7 @@ Shared/LocalSigningConfiguration.generated.swift
 
 - [ ] **Step 2: Add a safe example configuration**
 
-Create `Shared/LocalSigningConfiguration.generated.swift.example`:
+Create `Scripts/templates/LocalSigningConfiguration.generated.swift.example`:
 
 ```swift
 // The real file is generated locally and must not be committed.
@@ -151,7 +151,7 @@ Expected: still FAIL only because `Scripts/build_local.sh` does not exist yet.
 - [ ] **Step 6: Commit**
 
 ```bash
-git add .gitignore Shared/LocalSigningConfiguration.generated.swift.example Shared/MacWakeHelperProtocol.swift Helper/main.swift CLI/main.swift
+git add .gitignore Scripts/templates/LocalSigningConfiguration.generated.swift.example Shared/MacWakeHelperProtocol.swift Helper/main.swift CLI/main.swift
 git commit -m "feat: support certificate-pinned local identities"
 ```
 

@@ -1,7 +1,11 @@
 import Foundation
 
 /// Mach service name shared between the app and the privileged helper daemon.
+#if MACWAKE_LOCAL_BUILD
+public let kMacWakeHelperMachServiceName = kMacWakeLocalMachServiceName
+#else
 public let kMacWakeHelperMachServiceName = "com.jarvisit.macwake.helper"
+#endif
 
 /// Code-signing requirement both sides use to validate each other. Restricts XPC to the
 /// three legitimate MacWake binaries — the app ("com.jarvisit.macwake"), the embedded CLI
@@ -10,9 +14,13 @@ public let kMacWakeHelperMachServiceName = "com.jarvisit.macwake.helper"
 /// let ANY binary this account ever signs talk to the privileged helper; pinning the
 /// identifier too means an attacker needs a binary that impersonates one of these three
 /// exact identities, not just any signature from the same team.
+#if MACWAKE_LOCAL_BUILD
+public let kMacWakeCodeSigningRequirement = kMacWakeLocalSigningRequirement
+#else
 public let kMacWakeCodeSigningRequirement =
     "anchor apple generic and certificate leaf[subject.OU] = \"6NK6D7LL79\" and " +
     "(identifier \"com.jarvisit.macwake\" or identifier \"macwake\" or identifier \"MacWakeHelper\")"
+#endif
 
 /// XPC interface exposed by the root helper to the main app.
 @objc public protocol MacWakeHelperProtocol {
