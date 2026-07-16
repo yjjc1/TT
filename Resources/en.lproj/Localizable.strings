@@ -24,6 +24,9 @@
 "CHARGING_DYN_FMT" = "Charging: %.1fW of %dW adapter%@ %@";
 "CHARGING_FIXED_FMT" = "Charging: %dW adapter%@ %@";
 "CHARGING_PORT_FMT" = "Charging%@ %@";
+"POWER_CONNECTED_DYN_FMT" = "Connected to power: %.1fW of %dW adapter%@ (battery not charging) %@";
+"POWER_CONNECTED_FIXED_FMT" = "Connected to power: %dW adapter%@ (battery not charging) %@";
+"POWER_CONNECTED_PORT_FMT" = "Connected to power%@ (battery not charging) %@";
 "CHARGING_DESC_FMT" = "Charging from a %dW adapter. Tracking will start automatically when you unplug the power cable.";
 "UNPLUG_DESC_FMT" = "Tracking will start automatically when you unplug the power cable (limit: %d%%).";
 

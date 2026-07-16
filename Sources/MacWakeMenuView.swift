@@ -1001,10 +1001,19 @@ struct MacWakeMenuView: View {
 
     private var statusText: String {
         if tracker.isPluggedIn {
-            let limitStr = String(format: String(localized: "LIMIT_FMT"), tracker.chargeLimit)
+            let displayedLimit = chargeLimit.limit
+            let limitStr = String(format: String(localized: "LIMIT_FMT"), displayedLimit)
             var portStr = ""
             if let port = tracker.usbPortInfo {
                 portStr = String(format: String(localized: "VIA_FMT"), port)
+            }
+            if !tracker.isBatteryCharging {
+                if let dyn = tracker.dynamicWatts, let maxWatts = tracker.powerAdapterWatts {
+                    return String(format: String(localized: "POWER_CONNECTED_DYN_FMT"), dyn, maxWatts, portStr, limitStr)
+                } else if let watts = tracker.powerAdapterWatts {
+                    return String(format: String(localized: "POWER_CONNECTED_FIXED_FMT"), watts, portStr, limitStr)
+                }
+                return String(format: String(localized: "POWER_CONNECTED_PORT_FMT"), portStr, limitStr)
             }
             if let dyn = tracker.dynamicWatts, let maxWatts = tracker.powerAdapterWatts {
                 return String(format: String(localized: "CHARGING_DYN_FMT"), dyn, maxWatts, portStr, limitStr)

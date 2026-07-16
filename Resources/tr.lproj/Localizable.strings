@@ -122,6 +122,9 @@
 "CHARGING_DYN_FMT" = "Şarj: %.1fW / %dW adaptör%@ %@";
 "CHARGING_FIXED_FMT" = "Şarj: %dW adaptör%@ %@";
 "CHARGING_PORT_FMT" = "Şarj%@ %@";
+"POWER_CONNECTED_DYN_FMT" = "Güce bağlı: %.1fW / %dW adaptör%@ (pil şarj olmuyor) %@";
+"POWER_CONNECTED_FIXED_FMT" = "Güce bağlı: %dW adaptör%@ (pil şarj olmuyor) %@";
+"POWER_CONNECTED_PORT_FMT" = "Güce bağlı%@ (pil şarj olmuyor) %@";
 "CHARGING_DESC_FMT" = "%dW adaptörden şarj oluyor. Güç kablosunu çıkardığında takip otomatik başlar.";
 "UNPLUG_DESC_FMT" = "Güç kablosunu çıkardığında takip otomatik başlar (limit: %%%d).";
 

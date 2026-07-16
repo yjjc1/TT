@@ -19,6 +19,7 @@ class BatteryTracker: ObservableObject {
 
     @Published var currentBatteryLevel: Int = 100
     @Published var isPluggedIn: Bool = false
+    @Published var isBatteryCharging: Bool = false
     @Published var currentSession: Session?
     @Published var history: [Session] = []
     @Published var chargeLimit: Int = 100
@@ -730,6 +731,7 @@ class BatteryTracker: ObservableObject {
         let service = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceNameMatching("AppleSmartBattery"))
         guard service != 0 else {
             dynamicWatts = nil
+            isBatteryCharging = false
             slowChargingAlert = nil
             return
         }
@@ -740,6 +742,10 @@ class BatteryTracker: ObservableObject {
         
         var wattsVal: Double? = nil
         if result == kIOReturnSuccess, let dict = properties?.takeRetainedValue() as? [String: Any] {
+            if let charging = dict["IsCharging"] as? Bool {
+                isBatteryCharging = charging
+            }
+
             // Read Temperature: IORegistry key (Intel Macs) or SMC TB0T (Apple Silicon).
             // SMC fallback is compiled out on the App Store build (sandbox/private-API).
             let rawTemp: Double?

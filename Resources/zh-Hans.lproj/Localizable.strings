@@ -122,6 +122,9 @@
 "CHARGING_DYN_FMT" = "正在充电：%.1fW / %dW 电源适配器%@ %@";
 "CHARGING_FIXED_FMT" = "正在充电：%dW 电源适配器%@ %@";
 "CHARGING_PORT_FMT" = "正在充电%@ %@";
+"POWER_CONNECTED_DYN_FMT" = "已连接电源：%.1fW / %dW 电源适配器%@（电池未充电） %@";
+"POWER_CONNECTED_FIXED_FMT" = "已连接电源：%dW 电源适配器%@（电池未充电） %@";
+"POWER_CONNECTED_PORT_FMT" = "已连接电源%@（电池未充电） %@";
 "CHARGING_DESC_FMT" = "正在使用 %dW 电源适配器充电。拔下电源线后将自动开始记录。";
 "UNPLUG_DESC_FMT" = "拔下电源线后将自动开始记录（上限：%d%%）。";
 
