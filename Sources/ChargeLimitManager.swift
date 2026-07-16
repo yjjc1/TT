@@ -247,7 +247,6 @@ final class ChargeLimitManager: ObservableObject {
     /// Minimum time between adapter toggles, a hard backstop against oscillation.
     private let minToggleInterval: TimeInterval = 90
 
-    private let plistName = "com.jarvisit.macwake.helper.plist"
     private var connection: NSXPCConnection?
     private var lastAdapterEnabled: Bool?
     private var lastToggleAt: Date?
@@ -292,7 +291,7 @@ final class ChargeLimitManager: ObservableObject {
     // MARK: - Daemon lifecycle
 
     private var service: SMAppService {
-        SMAppService.daemon(plistName: plistName)
+        SMAppService.daemon(plistName: kMacWakeHelperPlistName)
     }
 
     private var didReconcile = false

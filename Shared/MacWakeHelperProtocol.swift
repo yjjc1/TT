@@ -3,8 +3,10 @@ import Foundation
 /// Mach service name shared between the app and the privileged helper daemon.
 #if MACWAKE_LOCAL_BUILD
 public let kMacWakeHelperMachServiceName = kMacWakeLocalMachServiceName
+public let kMacWakeHelperPlistName = kMacWakeLocalHelperPlistName
 #else
 public let kMacWakeHelperMachServiceName = "com.jarvisit.macwake.helper"
+public let kMacWakeHelperPlistName = "com.jarvisit.macwake.helper.plist"
 #endif
 
 /// Code-signing requirement both sides use to validate each other. Restricts XPC to the
