@@ -31,6 +31,9 @@ REQUIRED_KEYS = {
     "Turns on charge limiting and sets the maximum battery percentage.",
 }
 REQUIRED_SOURCE_SNIPPETS = {
+    ROOT / "build.sh": {
+        "<string>zh-Hans</string>",
+    },
     ROOT / "Sources/MacWakeMenuView.swift": {
         'title: String(localized: "High Battery Temperature")',
         'title: String(localized: "Plugged In All Day")',

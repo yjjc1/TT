@@ -55,6 +55,7 @@ cat <<EOF > "${CONTENTS_DIR}/Info.plist"
     <array>
         <string>en</string>
         <string>tr</string>
+        <string>zh-Hans</string>
     </array>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
