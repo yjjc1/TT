@@ -310,6 +310,13 @@ final class ChargeLimitManager: ObservableObject {
             helperStatus = .failed
             return
         }
+        #if MACWAKE_LOCAL_BUILD
+        helperStatus = .ready
+        if lastAdapterEnabled == nil { syncAdapterState() }
+        if fanCount == 0 { loadFanInfo() }
+        readEnergyMode()
+        return
+        #else
         switch service.status {
         case .enabled:
             helperStatus = .ready
@@ -322,6 +329,7 @@ final class ChargeLimitManager: ObservableObject {
         default:
             helperStatus = .notInstalled
         }
+        #endif
     }
 
     /// After an app update the on-disk helper is new but the running daemon may still
@@ -436,11 +444,13 @@ final class ChargeLimitManager: ObservableObject {
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 self.logger.error("Helper XPC connection failed: \(err.localizedDescription, privacy: .public)")
+                #if !MACWAKE_LOCAL_BUILD
                 if !self.didAttemptAutomaticRepair {
                     self.didAttemptAutomaticRepair = true
                     self.repair()
                     return
                 }
+                #endif
                 self.helperErrorMessage = String(localized: "Could not register the privileged helper.")
                 self.helperStatus = .failed
             }

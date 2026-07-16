@@ -1,6 +1,6 @@
 // The real file is generated locally and must not be committed.
-let kMacWakeLocalMachServiceName = "com.yjjc1.macwake.helper"
-let kMacWakeLocalHelperPlistName = "com.yjjc1.macwake.helper.plist"
+let kMacWakeLocalMachServiceName = "com.yjjc1.macwake.directhelper"
+let kMacWakeLocalHelperPlistName = "com.yjjc1.macwake.directhelper.plist"
 let kMacWakeLocalSigningRequirement =
     "certificate leaf = H\"LOCAL_CERTIFICATE_SHA1\" and " +
     "(identifier \"com.yjjc1.macwake\" or " +

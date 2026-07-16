@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL_APP_ID = "com.yjjc1.macwake"
-LOCAL_SERVICE_ID = "com.yjjc1.macwake.helper"
+LOCAL_SERVICE_ID = "com.yjjc1.macwake.directhelper"
 
 
 def command(*args: str) -> subprocess.CompletedProcess[bytes]:
@@ -18,7 +18,13 @@ def command(*args: str) -> subprocess.CompletedProcess[bytes]:
 
 def validate_sources() -> list[str]:
     required = {
-        "Scripts/build_local.sh": [LOCAL_APP_ID, "MACWAKE_LOCAL_BUILD"],
+        "Scripts/build_local.sh": [LOCAL_APP_ID, "MACWAKE_LOCAL_BUILD", "install_local_helper.sh"],
+        "Scripts/install_local_helper.sh": [
+            "com.yjjc1.macwake.directhelper",
+            "/Library/PrivilegedHelperTools",
+            "/Library/LaunchDaemons",
+            "launchctl bootstrap system",
+        ],
         "Shared/MacWakeHelperProtocol.swift": [
             "kMacWakeHelperMachServiceName",
             "kMacWakeCodeSigningRequirement",
