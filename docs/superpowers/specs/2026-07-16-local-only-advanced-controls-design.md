@@ -70,3 +70,15 @@
 - 不绕过 macOS 后台项目批准流程。
 - 不弱化特权后台助手的客户端身份校验。
 - 不测试可能造成风险的长时间强制放电或持续手动风扇模式。
+
+## 2026-07-16 本机安装修订
+
+实机验证发现，`SMAppService` 会把 LaunchDaemon 绑定到应用包的内部文件标识；本机构建替换 `/Applications` 中的自签名应用后，旧记录无法解析新的助手路径，持续以 `EX_CONFIG` 退出。因此本机版改用独立的传统 LaunchDaemon：
+
+- 服务名改为 `com.yjjc1.macwake.directhelper`，避免与失败的旧记录冲突。
+- 签名后的助手安装到 `/Library/PrivilegedHelperTools/com.yjjc1.macwake.directhelper`。
+- plist 安装到 `/Library/LaunchDaemons/com.yjjc1.macwake.directhelper.plist`，使用固定绝对路径。
+- 安装通过 macOS 管理员授权窗口完成；不保存或读取用户密码。
+- 主程序与助手继续用本地证书指纹和精确代码标识符相互验证。
+- 本机版不再用 `SMAppService.status` 推断助手可用性，以真实 XPC 调用结果为准。
+- 安装后先验证读取，再短暂测试风扇目标，最后强制恢复自动模式。

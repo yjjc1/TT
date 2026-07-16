@@ -435,3 +435,20 @@ Expected: clean worktree, no private signing material tracked, and the destinati
 - [ ] **Step 4: Request explicit publication approval**
 
 Only after the user confirms the installed app works, ask for final permission to push source commits to `yjjc1/TT`. Do not upload the local certificate, private key, or signed application bundle.
+
+### Task 7: Migrate the local build to a direct LaunchDaemon
+
+**Files:**
+- Create: `Scripts/install_local_helper.sh`
+- Modify: `Scripts/build_local.sh`
+- Modify: `Shared/LocalSigningConfiguration.generated.swift.example`
+- Modify: `Shared/MacWakeHelperProtocol.swift`
+- Modify: `Sources/ChargeLimitManager.swift`
+- Modify: `Scripts/validate_local_build.py`
+
+- [ ] Add failing contracts for the direct service name, absolute helper path, root ownership, and XPC-based readiness.
+- [ ] Generate `com.yjjc1.macwake.directhelper` as the local Mach service name.
+- [ ] Install the signed helper and LaunchDaemon through one macOS administrator prompt.
+- [ ] In local builds, stop using `SMAppService.status` as the readiness source.
+- [ ] Bootstrap the direct daemon, verify XPC, briefly test fan control, and always restore automatic fan mode.
+- [ ] Keep the original `SMAppService` implementation unchanged for non-local builds.
