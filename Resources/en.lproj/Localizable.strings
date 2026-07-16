@@ -1,6 +1,10 @@
 /* MacWake — English (base) localization. Keys are the English source strings,
    so most resolve to themselves. Only custom format keys need an entry here. */
 
+"Advanced Controls Setup Failed" = "Advanced Controls Setup Failed";
+"Could not register the privileged helper." = "Could not register the privileged helper.";
+"Try Again" = "Try Again";
+
 "DRAIN_BODY_FMT" = "Battery dropped %2$d%% in %1$d minutes. Current level: %3$d%%.";
 "TEMP_REACHED_FMT" = "Battery reached %.1f°C.";
 "TEMP_HIGH_BODY_FMT" = "Battery reached %.1f°C. Consider unplugging to protect battery health.";

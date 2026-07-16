@@ -322,6 +322,9 @@
 "Charge Limit, Fan & Energy" = "Şarj Limiti, Fan ve Enerji";
 "Cap charging, control fan speed, and set the energy mode. These use a small background helper — approve it once in System Settings, no passwords. You don't have to turn the charge limit on." = "Şarjı sınırla, fan hızını kontrol et ve enerji modunu ayarla. Bunlar küçük bir arka plan yardımcısı kullanır — Sistem Ayarları'nda bir kez onayla, şifre yok. Şarj limitini açmak zorunda değilsin.";
 "Enable Advanced Controls" = "Gelişmiş Kontrolleri Etkinleştir";
+"Advanced Controls Setup Failed" = "Gelişmiş Kontrol Kurulumu Başarısız";
+"Could not register the privileged helper." = "Ayrıcalıklı arka plan yardımcısı kaydedilemedi.";
+"Try Again" = "Yeniden Dene";
 "Control charging from Terminal." = "Terminal'den şarjı kontrol et.";
 "On Macs with fans — auto-reverts above 92°C." = "Fanı olan Mac'lerde — 92°C üstünde otomatiğe döner.";
 "Turn on the Shelf in Settings for a last-copied-text peek and a file drop tray." = "Son kopyalanan metni önizlemek ve dosya bırakma tepsisi için Ayarlar'dan Raf'ı aç.";

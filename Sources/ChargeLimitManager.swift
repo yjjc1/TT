@@ -1,4 +1,5 @@
 import Foundation
+import OSLog
 import ServiceManagement
 import MacWakeShared
 
@@ -17,9 +18,13 @@ final class ChargeLimitManager: ObservableObject {
         case notInstalled      // daemon not registered
         case requiresApproval  // registered, waiting for user approval in System Settings
         case ready             // registered and enabled
+        case failed            // registration or XPC validation failed
     }
 
     @Published private(set) var helperStatus: HelperStatus = .notInstalled
+    @Published private(set) var helperErrorMessage: String?
+
+    private let logger = Logger(subsystem: "com.yjjc1.macwake", category: "AdvancedControls")
 
     @Published var isEnabled: Bool {
         didSet {
@@ -347,10 +352,14 @@ final class ChargeLimitManager: ObservableObject {
     /// Registers the daemon. First call usually lands in `.requiresApproval`,
     /// so we also open System Settings for the user to flip the switch.
     func install() {
+        helperErrorMessage = nil
         do {
             try service.register()
         } catch {
-            print("ChargeLimit: register failed: \(error)")
+            logger.error("Helper registration failed: \(error.localizedDescription, privacy: .public)")
+            helperErrorMessage = String(localized: "Could not register the privileged helper.")
+            helperStatus = .failed
+            return
         }
         refreshStatus()
         if helperStatus == .requiresApproval {
@@ -390,7 +399,12 @@ final class ChargeLimitManager: ObservableObject {
             connection = conn
         }
         return connection?.remoteObjectProxyWithErrorHandler { err in
-            print("ChargeLimit: XPC error: \(err)")
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                self.logger.error("Helper XPC connection failed: \(err.localizedDescription, privacy: .public)")
+                self.helperErrorMessage = String(localized: "Could not register the privileged helper.")
+                self.helperStatus = .failed
+            }
         } as? MacWakeHelperProtocol
     }
 

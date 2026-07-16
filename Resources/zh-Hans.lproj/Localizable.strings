@@ -322,6 +322,9 @@
 "Charge Limit, Fan & Energy" = "充电上限、风扇与能源";
 "Cap charging, control fan speed, and set the energy mode. These use a small background helper — approve it once in System Settings, no passwords. You don't have to turn the charge limit on." = "限制充电、控制风扇转速并设置能源模式。这些功能使用一个小型后台辅助程序，只需在系统设置中批准一次，无需密码。你不必开启充电上限。";
 "Enable Advanced Controls" = "启用高级控制";
+"Advanced Controls Setup Failed" = "高级控制设置失败";
+"Could not register the privileged helper." = "无法注册高级控制后台助手。";
+"Try Again" = "重试";
 "Control charging from Terminal." = "从终端控制充电。";
 "On Macs with fans — auto-reverts above 92°C." = "适用于配备风扇的 Mac——温度超过 92°C 时自动恢复系统控制。";
 "Turn on the Shelf in Settings for a last-copied-text peek and a file drop tray." = "在设置中开启置物架，即可预览最近复制的文本并使用文件暂存区。";

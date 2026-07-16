@@ -915,6 +915,26 @@ struct MacWakeMenuView: View {
                 }
                 .padding(12)
             }
+
+        case .failed:
+            sectionLabel("Advanced Controls")
+            settingsCard {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundColor(.orange)
+                        Text("Advanced Controls Setup Failed")
+                            .font(.subheadline.bold())
+                    }
+                    Text(chargeLimit.helperErrorMessage ?? String(localized: "Could not register the privileged helper."))
+                        .font(.system(size: 10))
+                        .foregroundColor(.secondary)
+                    Button("Try Again") { chargeLimit.install() }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.small)
+                }
+                .padding(12)
+            }
         }
     }
 

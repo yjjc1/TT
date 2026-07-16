@@ -17,10 +17,12 @@ FORMAT = re.compile(
 KEY = re.compile(r'^\s*"((?:\\.|[^"\\])*)"\s*=', re.MULTILINE)
 REQUIRED_KEYS = {
     "Active",
+    "Advanced Controls Setup Failed",
     "Battery Status",
     "DURATION_HM_FMT",
     "DURATION_M_FMT",
     "Duration (seconds)",
+    "Could not register the privileged helper.",
     "Get Battery Status",
     "Limit (%)",
     "Locks the keyboard and trackpad briefly so you can wipe the screen.",
@@ -31,6 +33,7 @@ REQUIRED_KEYS = {
     "SCREEN_TIME_M_FMT",
     "Set Charge Limit",
     "Turns on charge limiting and sets the maximum battery percentage.",
+    "Try Again",
 }
 REQUIRED_SOURCE_SNIPPETS = {
     ROOT / "build.sh": {
