@@ -102,8 +102,8 @@ enum HelperSMC {
         defer { IOServiceClose(conn) }
         let count = Int(read(conn, "FNum"))
         guard count > 0 else { return (0, 0, 0) }
-        let minRPM = Int(readFPE2(conn, "F0Mn"))
-        let maxRPM = Int(readFPE2(conn, "F0Mx"))
+        let minRPM = readRPM(conn, "F0Mn")
+        let maxRPM = readRPM(conn, "F0Mx")
         return (count, minRPM, maxRPM)
     }
 
@@ -112,42 +112,73 @@ enum HelperSMC {
     static func setFanManual(_ manual: Bool, rpm: Int) -> Bool {
         guard let conn = open() else { return false }
         defer { IOServiceClose(conn) }
+        guard let modeKey = fanModeKey(conn) else { return false }
         if manual {
-            let minRPM = Int(readFPE2(conn, "F0Mn"))
-            let maxReported = Int(readFPE2(conn, "F0Mx"))
+            let minRPM = readRPM(conn, "F0Mn")
+            let maxReported = readRPM(conn, "F0Mx")
             // Fall back to a sane ceiling if the chip didn't report a usable max.
             let maxRPM = maxReported > minRPM ? maxReported : max(minRPM, 8000)
             let clamped = min(max(rpm, minRPM), maxRPM)
-            let okTarget = writeFPE2(conn, "F0Tg", clamped)
-            let okMode = write(conn, "F0Md", 1)   // forced
+            let okTarget = writeRPM(conn, "F0Tg", clamped)
+            let okMode = write(conn, modeKey, 1)   // forced
             return okTarget && okMode
         } else {
-            return write(conn, "F0Md", 0)          // auto
+            return write(conn, modeKey, 0)          // auto
         }
     }
 
-    /// fpe2: unsigned fixed-point, value = raw / 4, big-endian 2 bytes.
-    private static func readFPE2(_ conn: io_connect_t, _ key: String) -> Int {
+    private static func fanModeKey(_ conn: io_connect_t) -> String? {
+        if keyInfo(conn, "F0Md") != nil { return "F0Md" }
+        if keyInfo(conn, "F0md") != nil { return "F0md" }
+        return nil
+    }
+
+    /// Fan RPM keys are fpe2 on Intel and flt (native-endian Float32) on Apple Silicon.
+    private static func readRPM(_ conn: io_connect_t, _ key: String) -> Int {
         guard let info = keyInfo(conn, key) else { return 0 }
         var inp = SMCParamStruct()
         inp.key = fourCC(key); inp.keyInfo.dataSize = info.dataSize; inp.data8 = 5
         var out = SMCParamStruct(); var sz = MemoryLayout<SMCParamStruct>.stride
         let r = IOConnectCallStructMethod(conn, 2, &inp, MemoryLayout<SMCParamStruct>.stride, &out, &sz)
         guard r == kIOReturnSuccess && out.result == 0 else { return 0 }
-        let raw = (UInt32(out.bytes.0) << 8) | UInt32(out.bytes.1)
-        return Int(raw / 4)
+        if info.dataType == fourCC("fpe2") {
+            let raw = (UInt32(out.bytes.0) << 8) | UInt32(out.bytes.1)
+            return Int(raw / 4)
+        }
+        if info.dataType == fourCC("flt ") {
+            var value: Float32 = 0
+            withUnsafeMutableBytes(of: &value) { destination in
+                withUnsafeBytes(of: out.bytes) { source in
+                    destination.copyBytes(from: source.prefix(4))
+                }
+            }
+            guard value.isFinite, value >= 0, value < 30_000 else { return 0 }
+            return Int(value.rounded())
+        }
+        return 0
     }
 
-    private static func writeFPE2(_ conn: io_connect_t, _ key: String, _ rpm: Int) -> Bool {
+    private static func writeRPM(_ conn: io_connect_t, _ key: String, _ rpm: Int) -> Bool {
         guard let info = keyInfo(conn, key) else { return false }
-        let raw = UInt32(max(0, rpm) * 4)
         var inp = SMCParamStruct()
         inp.key = fourCC(key)
         inp.keyInfo.dataSize = info.dataSize
         inp.keyInfo.dataType = info.dataType
         inp.data8 = 6
-        inp.bytes.0 = UInt8((raw >> 8) & 0xFF)
-        inp.bytes.1 = UInt8(raw & 0xFF)
+        if info.dataType == fourCC("fpe2") {
+            let raw = UInt32(max(0, rpm) * 4)
+            inp.bytes.0 = UInt8((raw >> 8) & 0xFF)
+            inp.bytes.1 = UInt8(raw & 0xFF)
+        } else if info.dataType == fourCC("flt ") {
+            var value = Float32(max(0, rpm))
+            withUnsafeMutableBytes(of: &inp.bytes) { destination in
+                withUnsafeBytes(of: &value) { source in
+                    destination.copyBytes(from: source)
+                }
+            }
+        } else {
+            return false
+        }
         var out = SMCParamStruct(); var sz = MemoryLayout<SMCParamStruct>.stride
         let r = IOConnectCallStructMethod(conn, 2, &inp, MemoryLayout<SMCParamStruct>.stride, &out, &sz)
         return r == kIOReturnSuccess && out.result == 0
