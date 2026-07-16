@@ -1,4 +1,20 @@
-# 🔋 MacWake
+# 🔋 MacWake 简体中文本机版
+
+> 基于 [Jarvis322/MacWake](https://github.com/Jarvis322/MacWake) 制作的个人本机修改版。
+> 新增完整简体中文界面并跟随 macOS 系统语言自动切换，同时修复本机高级控制后台助手和 Apple Silicon 风扇控制。
+
+## 本版本包含
+
+- 🇨🇳 完整简体中文界面，自动跟随 macOS 系统语言
+- 🔋 可用的充电上限、能耗模式等高级控制
+- 🌀 Apple Silicon 风扇转速读取及手动控制修复
+- 🔐 仅供本机使用的签名、安装和后台助手脚本
+
+本仓库保留原作者署名和上游项目链接；以下为原项目介绍。
+
+---
+
+## 原项目：MacWake
 
 **MacWake** is an elegant menu bar and desktop widget application designed for macOS to track detailed battery health, usage analytics, and charging habits. Built with Swift and SwiftUI, it faithfully embraces modern macOS design guidelines (glassmorphism, vibrant effects).
 
@@ -59,7 +75,7 @@ clicking it opens the full panel — Session, History, Hardware, and Settings.
     *   A **JARVIS-style arc-reactor HUD** with rotating tick rings and a glowing core that pulses with charging power.
     *   At-a-glance power, battery health, and temperature, plus quick toggles (widget, reset, animations, notifications).
 *   **🌍 Localization:**
-    *   Full English and Turkish UI, automatically following the macOS system language.
+    *   Full English, Turkish, and Simplified Chinese UI, automatically following the macOS system language.
 *   **📊 Detailed Session Tracking (Current Session):** 
     *   Tracks screen-on time and sleep duration.
     *   Seamless data integrity with restart/shutdown detection.
