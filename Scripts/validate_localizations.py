@@ -3,6 +3,7 @@ import json
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 
@@ -10,9 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 RESOURCES = ROOT / "Resources"
 FORMAT = re.compile(
     r"%(?:(?P<position>\d+)\$)?"
-    r"[-+ #0']*(?:\d+|\*)?(?:\.(?:\d+|\*))?"
+    r"[-+#0']*(?:\d+|\*)?(?:\.(?:\d+|\*))?"
     r"(?:hh|h|ll|l|q|L|z|t|j)?(?P<type>[@diuoxXfFeEgGaAcCsSp])"
 )
+KEY = re.compile(r'^\s*"((?:\\.|[^"\\])*)"\s*=', re.MULTILINE)
 REQUIRED_KEYS = {
     "Active",
     "Battery Status",
@@ -71,12 +73,21 @@ def signature(value: str) -> list[tuple[int, str]]:
     return sorted(found)
 
 
+def duplicate_keys(path: Path) -> list[str]:
+    counts = Counter(KEY.findall(path.read_text()))
+    return sorted(key for key, count in counts.items() if count > 1)
+
+
 def main() -> int:
     paths = sorted(RESOURCES.glob("*.lproj/Localizable.strings"))
     tables = {path.parent.stem: load_table(path) for path in paths}
     errors: list[str] = []
     if "zh-Hans" not in tables:
         errors.append("missing Resources/zh-Hans.lproj/Localizable.strings")
+    for path in paths:
+        duplicates = duplicate_keys(path)
+        if duplicates:
+            errors.append(f"{path.parent.stem}: duplicate keys: {duplicates}")
     for language, table in tables.items():
         missing_required = sorted(REQUIRED_KEYS - table.keys())
         if missing_required:
@@ -92,7 +103,7 @@ def main() -> int:
         if extra:
             errors.append(f"{language}: extra keys: {extra}")
         for key in sorted(reference.keys() & table.keys()):
-            expected = signature(reference[key])
+            expected = signature(tables["en"].get(key, reference[key]))
             actual = signature(table[key])
             if expected != actual:
                 errors.append(

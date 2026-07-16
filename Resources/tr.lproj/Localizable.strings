@@ -249,7 +249,6 @@
 "Cancel" = "İptal";
 "Discharging, then a full charge to recalibrate the battery." = "Pili yeniden kalibre etmek için önce boşaltıp sonra tam şarj ediyor.";
 "Calibrating — discharging to 15%…" = "Kalibre ediliyor — %15'e boşaltılıyor…";
-"Calibrating — charging to 100%…" = "Kalibre ediliyor — %100'e şarj ediliyor…";
 "Calibrating — holding at 100%…" = "Kalibre ediliyor — %100'de tutuluyor…";
 
 /* Command line tool */

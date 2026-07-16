@@ -249,7 +249,6 @@
 "Cancel" = "取消";
 "Discharging, then a full charge to recalibrate the battery." = "先放电再充满，以重新校准电池。";
 "Calibrating — discharging to 15%…" = "正在校准——放电至 15%…";
-"Calibrating — charging to 100%…" = "正在校准——充电至 100%…";
 "Calibrating — holding at 100%…" = "正在校准——保持 100%…";
 
 /* Command line tool */
